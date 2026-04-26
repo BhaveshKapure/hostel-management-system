@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Management</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --brand-blue: #5b73e8; 
+            --primary-color: #5b73e8; 
+            --primary-dark: #4a62d1; 
+            --secondary-color: #3f3d56; 
+            --icon-color: #5c6b89; 
+            --success-color: #219653; 
+            --danger-color: #d32f2f; 
+            --warning-color: #fbc02d; 
+            --muted-color: #6c757d; 
+            --bg-light: #f4f5f8; 
+            --bg-white: #ffffff; 
+            --border-color: #e3e6f0;
+            --sidebar-width: 390px;
+            --border-radius: 12px; 
+            --box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05); 
+            --transition-speed: 0.2s;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--secondary-color);
+            line-height: 1.6;
+            /* 👇 This is the single, uniform font size for the entire page */
+            font-size: 22px; 
+        }
+
+        a { text-decoration: none; color: inherit; transition: all var(--transition-speed); }
+        ul { list-style: none; }
+
+        /* --- Layout Structure --- */
+        .wrapper { display: flex; height: 100vh; overflow: hidden; }
+
+        /* --- Sidebar Styling --- */
+        #sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--bg-white);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+        }
+
+        .sidebar-header {
+            background-color: var(--primary-color);
+            color: var(--bg-white);
+            padding: 25px 20px;
+            font-size: 1.3em; /* Keep the logo text just slightly larger */
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .components { padding: 20px 0; flex-grow: 1; }
+        .components li { margin-bottom: 5px; }
+        .components li a {
+            padding: 16px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #4a5568;
+            font-weight: 500;
+            border-left: 4px solid transparent;
+            /* Inherits the 22px font size automatically */
+        }
+        .components li a i { font-size: 1.2em; color: var(--icon-color); transition: color var(--transition-speed); }
+
+        /* Hover and Active states */
+        .components li a:hover, .components li a.active {
+            color: var(--primary-color);
+            background-color: #f8f9fa;
+            border-left-color: var(--primary-color);
+        }
+        .components li a:hover i, .components li a.active i { color: var(--primary-color); }
+
+        /* Logout Link */
+        .logout-link { margin-top: auto; margin-bottom: 20px; }
+        .logout-link a { color: var(--danger-color) !important; }
+        .logout-link a i { color: var(--danger-color) !important; }
+        .logout-link a:hover { background-color: #fff5f5 !important; border-left-color: var(--danger-color) !important; }
+
+        /* --- Main Content Area --- */
+        #content { flex: 1; padding: 30px; overflow-y: auto; }
+
+        /* --- Animations --- */
+        @keyframes floatUpEntrance {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Card Styling --- */
+        .card {
+            background: var(--bg-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+            animation: floatUpEntrance 0.6s ease-out forwards;
+            opacity: 0; 
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(58, 59, 69, 0.15);
+            z-index: 1;
+        }
+
+        /* --- Common UI Elements --- */
+        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .page-title { font-size: 1.5em; font-weight: 600; color: var(--secondary-color); } /* Scales based on the 22px base */
+        
+        .btn { display: inline-block; padding: 12px 22px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: background-color var(--transition-speed); text-align: center; font-family: inherit; font-size: inherit; }
+        .btn-sm { padding: 6px 12px; }
+        .btn-primary { background-color: var(--primary-color); color: white; }
+        .btn-primary:hover { background-color: var(--primary-dark); }
+        .btn-success { background-color: var(--success-color); color: white; }
+        .btn-danger { background-color: var(--danger-color); color: white; }
+        .w-100 { width: 100%; }
+
+        .form-group { margin-bottom: 18px; }
+        .form-label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--secondary-color); }
+        .form-control { width: 100%; padding: 12px 15px; border: 1px solid var(--border-color); border-radius: 8px; font-family: inherit; font-size: inherit; transition: border-color var(--transition-speed); }
+        .form-control:focus { outline: none; border-color: var(--primary-color); }
+
+        .table-container { overflow-x: auto; }
+        .table { width: 100%; border-collapse: collapse; background-color: var(--bg-white); border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--box-shadow); }
+        .table th, .table td { padding: 18px 20px; text-align: left; border-bottom: 1px solid var(--border-color); }
+        .table th { background-color: #fafafa; font-weight: 700; color: var(--secondary-color); }
+        .table tbody tr:hover { background-color: #f9f9f9; }
+
+        .alert { padding: 15px; margin-bottom: 20px; border-radius: var(--border-radius); font-weight: 500; }
+        .alert-success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .alert-danger { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        .text-muted { color: var(--muted-color) !important; }
+        .text-success { color: var(--success-color) !important; }
+        .text-danger { color: var(--danger-color) !important; }
+        .fw-bold { font-weight: bold !important; }
+        .public-container { display: flex; justify-content: center; align-items: center; min-height: 100vh; background-color: var(--bg-light); }
+    </style>
+</head>
+<body>
+
+    {% if session.get('loggedin') %}
+    <div class="wrapper">
+        <nav id="sidebar">
+            <div class="sidebar-header">
+                <i class="bi bi-buildings"></i> Hostel Management
+            </div>
+
+            <ul class="list-unstyled components">
+                {% if session.role == 'admin' %}
+                    <li><a href="{{ url_for('admin_dashboard') }}" class="{{ 'active' if request.endpoint == 'admin_dashboard' else '' }}"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+                    <li><a href="{{ url_for('admin_manage_students') }}" class="{{ 'active' if request.endpoint == 'admin_manage_students' else '' }}"><i class="bi bi-people"></i> Manage Students</a></li>
+                    <li><a href="{{ url_for('admin_add_student') }}" class="{{ 'active' if request.endpoint == 'admin_add_student' else '' }}"><i class="bi bi-person-plus"></i> Add Student</a></li>
+                    <li><a href="{{ url_for('admin_allocate_room') }}" class="{{ 'active' if request.endpoint == 'admin_allocate_room' else '' }}"><i class="bi bi-key"></i> Allocate Room</a></li>
+                    <li><a href="{{ url_for('admin_search_student') }}" class="{{ 'active' if request.endpoint == 'admin_search_student' else '' }}"><i class="bi bi-search"></i> Search Student</a></li>
+                    <li><a href="{{ url_for('admin_complaints') }}" class="{{ 'active' if request.endpoint == 'admin_complaints' else '' }}"><i class="bi bi-tools"></i> Complaints</a></li>
+                    <li><a href="{{ url_for('admin_gate_pass') }}" class="{{ 'active' if request.endpoint == 'admin_gate_pass' else '' }}"><i class="bi bi-pass"></i> Gate Pass</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('student_dashboard') }}" class="{{ 'active' if request.endpoint == 'student_dashboard' else '' }}"><i class="bi bi-grid"></i> Dashboard</a></li>
+                    <li><a href="{{ url_for('my_room') }}" class="{{ 'active' if request.endpoint == 'my_room' else '' }}"><i class="bi bi-door-open"></i> My Room</a></li>
+                    <li><a href="{{ url_for('mess_menu') }}" class="{{ 'active' if request.endpoint == 'mess_menu' else '' }}"><i class="bi bi-egg-fried"></i> Mess Menu</a></li>
+                    <li><a href="{{ url_for('complaints') }}" class="{{ 'active' if request.endpoint == 'complaints' else '' }}"><i class="bi bi-exclamation-octagon"></i> Complaints</a></li>
+                    <li><a href="{{ url_for('gate_pass') }}" class="{{ 'active' if request.endpoint == 'gate_pass' else '' }}"><i class="bi bi-ticket-perforated"></i> Gate Pass</a></li>
+                {% endif %}
+                
+                <li class="logout-link">
+                    <a href="{{ url_for('logout') }}"><i class="bi bi-box-arrow-left"></i> Logout</a>
+                </li>
+            </ul>
+        </nav>
+
+        <div id="content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+    {% else %}
+        <div class="public-container">
+            {% block public_content %}{% endblock %}
+        </div>
+    {% endif %}
+
+</body>
+</html>

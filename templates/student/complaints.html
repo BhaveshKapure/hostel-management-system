@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% block content %}
+<h3>Raise Complaint</h3>
+<div class="card p-4 mb-4">
+    <form method="POST">
+        <div class="mb-3">
+            <label>Category</label>
+            <select name="category" class="form-control">
+                <option>Electricity</option><option>Plumbing</option><option>Food</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label>Description</label>
+            <textarea name="description" class="form-control" rows="3"></textarea>
+        </div>
+        <button class="btn btn-danger">Submit</button>
+    </form>
+</div>
+<h4>History</h4>
+<ul class="list-group">
+    {% for c in history %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        {{ c.category }}: {{ c.description }}
+        <span class="badge bg-primary">{{ c.status }}</span>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}

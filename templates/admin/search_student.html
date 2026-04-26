@@ -1,0 +1,71 @@
+{% extends "layout.html" %}
+{% block content %}
+<style>
+    .search-box { margin-bottom: 30px; }
+    .results-grid { 
+        display: grid; 
+        grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); 
+        gap: 25px; 
+    }
+    
+    .student-result-card {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        box-shadow: var(--box-shadow);
+        transition: transform 0.2s;
+    }
+    
+    .student-result-card:hover { transform: translateY(-5px); }
+
+    .student-result-card img {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #f0f2f5;
+    }
+
+    .details h4 { margin: 0 0 10px 0; color: var(--secondary-color); font-size: 1.2em; }
+    .details p { margin: 5px 0; font-size: 0.9em; color: #555; }
+    .details strong { color: var(--primary-color); width: 115px; display: inline-block; }
+</style>
+
+<div class="page-header">
+    <h2 class="page-title">Search Student Database</h2>
+</div>
+
+<div class="card search-box">
+    <form method="POST" style="display: flex; gap: 15px;">
+        <input type="text" name="student_name" class="form-control" placeholder="Search by student name..." value="{{ query }}" required>
+        <button type="submit" class="btn btn-primary" style="padding: 0 30px;">Search</button>
+    </form>
+</div>
+
+{% if students is not none %}
+    <h3 style="margin-bottom: 20px;">Results for "{{ query }}"</h3>
+    <div class="results-grid">
+        {% for s in students %}
+        <div class="student-result-card">
+            <img src="{{ url_for('static', filename='uploads/profiles/' + s.profile_photo) if s.profile_photo else url_for('static', filename='default.png') }}" alt="Profile">
+            
+            <div class="details">
+                <h4>{{ s.name }}</h4>
+                <p><strong>Room No:</strong> {{ s.room_no }}</p>
+                <p><strong>Course:</strong> {{ s.course }}</p>
+                <p><strong>Student No:</strong> {{ s.phone }}</p>
+                <p><strong>Parent No:</strong> {{ s.parent_phone if s.parent_phone else 'Not set' }}</p>
+            </div>
+        </div>
+        {% else %}
+        <div class="card">
+            <p class="text-muted">No students found matching your search.</p>
+        </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+{% endblock %}

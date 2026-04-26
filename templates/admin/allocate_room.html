@@ -1,0 +1,63 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<style>
+    /* --- Allocation Form Layout --- */
+    .allocation-form {
+        display: flex;
+        gap: 15px;
+        align-items: flex-end; /* Align button with inputs */
+    }
+    .allocation-form .student-select { flex: 2; }
+    .allocation-form .room-input { flex: 1; }
+    .allocation-form .submit-btn { flex: 1; }
+</style>
+
+<div class="page-header">
+    <h3 class="page-title">Allocate Room</h3>
+</div>
+
+<div class="card">
+    <form method="POST" class="allocation-form">
+        <div class="form-group student-select">
+            <label class="form-label">Select Student</label>
+            <select name="student_id" class="form-control">
+                {% for s in students %}
+                <option value="{{s.id}}">{{s.name}} (Current: {{s.room_no}})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group room-input">
+            <label class="form-label">Room No.</label>
+            <input type="number" name="room_no" class="form-control" placeholder="e.g., 101">
+        </div>
+        <div class="form-group submit-btn">
+            <button class="btn btn-primary w-100" style="padding: 12px;">Allocate</button>
+        </div>
+    </form>
+</div>
+
+<div class="table-container card" style="padding: 0;"> <table class="table">
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Allocated Room</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td><span style="font-weight: 500;">{{s.name}}</span></td>
+                <td>
+                    {% if s.room_no != 'Not Allocated' %}
+                        <span class="badge success" style="background: #d4edda; color: #155724; padding: 5px 10px; border-radius: 20px; font-size: 0.9rem;">Found Room {{s.room_no}}</span>
+                    {% else %}
+                         <span class="text-muted">Not Allocated</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

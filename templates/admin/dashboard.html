@@ -1,0 +1,105 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<style>
+    /* Dashboard Grid Layout */
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr; 
+        gap: 25px;
+    }
+
+    /* Top Cards */
+    .welcome-card {
+        display: flex; flex-direction: column; justify-content: center;
+    }
+    .welcome-card h2 { font-size: 2rem; font-weight: 700; color: var(--secondary-color); margin-bottom: 10px; }
+    .welcome-card p { font-size: 1.1rem; color: var(--muted-color); }
+
+    .info-card { background-color: var(--primary-color); color: white; }
+    .info-card-title { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; font-weight: 600; margin-bottom: 20px; }
+    .info-list-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.2); font-size: 1.05rem; }
+    .info-list-item:last-child { border-bottom: none; }
+    .info-list-item strong { font-weight: 700; font-size: 1.2rem; }
+
+    /* Stats Cards Row */
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-top: 25px; }
+
+    .stat-card { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+    .stat-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; }
+    .stat-card.blue::before { background-color: var(--primary-color); }
+    .stat-card.yellow::before { background-color: var(--warning-color); }
+    .stat-card.red::before { background-color: var(--danger-color); }
+
+    .stat-card h5 { font-size: 1.1rem; font-weight: 600; color: var(--secondary-color); margin-bottom: 15px; }
+    .stat-card-number { font-size: 3rem; font-weight: 700; color: var(--primary-color); line-height: 1; }
+    .stat-detail { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 600; }
+
+    /* --- Continuous Float Animation for Icons --- */
+    @keyframes continuousFloat {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-8px); }
+        100% { transform: translateY(0px); }
+    }
+
+    .floating-element {
+        animation: continuousFloat 3.5s ease-in-out infinite;
+        display: inline-block;
+    }
+
+    .hero-icon { font-size: 2.8rem; margin-bottom: 20px; }
+</style>
+
+<div class="page-header">
+    <h2 class="page-title">Dashboard Overview</h2>
+</div>
+
+<div class="dashboard-grid">
+    <div class="card welcome-card">
+        <h2>Welcome, Back!</h2>
+        <p>Overview of the Hostel Management System.</p>
+    </div>
+
+    <div class="card info-card">
+        <div class="info-card-title">
+            <i class="bi bi-info-circle floating-element"></i> Hostel Info
+        </div>
+        <div class="info-list">
+            <div class="info-list-item"><span>Total Floors:</span> <strong>3</strong></div>
+            <div class="info-list-item"><span>Total Rooms:</span> <strong>63</strong></div>
+            <div class="info-list-item"><span>Capacity:</span> <strong>252 Students</strong></div>
+        </div>
+    </div>
+</div>
+
+<div class="stats-row">
+    <div class="card stat-card blue">
+        <h5>Total Students</h5>
+        <div class="stat-card-number">{{ total_students | default('4') }}</div>
+    </div>
+
+    <div class="card stat-card yellow">
+        <h5>Gate Pass</h5>
+        <div>
+            <div class="stat-detail text-success">
+                <span>Approved</span><span>{{ gp_approved | default('1') }}</span>
+            </div>
+            <div class="stat-detail text-danger">
+                <span>Pending</span><span>{{ gp_pending | default('1') }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card stat-card red">
+        <h5>Complaints</h5>
+        <div>
+            <div class="stat-detail text-success">
+                <span>Resolved</span><span>{{ comp_resolved | default('1') }}</span>
+            </div>
+            <div class="stat-detail text-danger">
+                <span>Pending</span><span>{{ comp_pending | default('1') }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-between">
+    <h3>Mess Menu</h3>
+   <br><br>
+</div>
+<table class="table table-bordered mt-3">
+    <thead class="table-light"><tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th></tr></thead>
+    <tbody>
+        {% for i in menu %}
+        <tr><td>{{i.day_name}}</td><td>{{i.breakfast}}</td><td>{{i.lunch}}</td><td>{{i.dinner}}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+<div>
+    <br>
+     <a href="{{ url_for('download_menu') }}" class="btn btn-danger">Download PDF</a>
+</div>
+{% endblock %}

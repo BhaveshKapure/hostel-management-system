@@ -1,0 +1,105 @@
+{% extends "layout.html" %}
+{% block content %}
+<style>
+    /* Layout & Profile */
+    .dash-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .profile-card { display: flex; gap: 20px; align-items: center; }
+    .profile-card img { width: 110px; height: 110px; border-radius: 12px; object-fit: cover; background: #f0f0f0; }
+    .profile-details p { margin: 4px 0; font-size: 0.95em; }
+
+    /* Bar Graphs */
+    .stat-label { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: 600; }
+    .bar-bg { background: #eee; height: 12px; border-radius: 6px; width: 100%; overflow: hidden; margin-bottom: 15px; }
+    .bar-fill { height: 100%; transition: width 0.6s ease; }
+
+    /* Working Menu Slider */
+    .slider-container { position: relative; width: 100%; overflow: hidden; }
+    .menu-slider { 
+        display: flex; 
+        gap: 20px; 
+        overflow-x: auto; 
+        scroll-behavior: smooth; 
+        padding: 10px 5px 20px 5px;
+        scrollbar-width: none; 
+    }
+    .menu-slider::-webkit-scrollbar { display: none; }
+    
+    .menu-item { 
+        min-width: 250px; 
+        background: white;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        padding: 15px;
+        flex-shrink: 0;
+    }
+    .menu-item img { width: 100%; height: 180px; border-radius: 12px; object-fit: cover; margin-bottom: 10px; }
+    
+    .slider-btn {
+        position: absolute; top: 50%; transform: translateY(-50%);
+        background: rgba(255,255,255,0.9); border: none; border-radius: 50%;
+        width: 40px; height: 40px; cursor: pointer; z-index: 5; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    .btn-prev { left: 10px; }
+    .btn-next { right: 10px; }
+
+    /* Events & Calendar */
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .bg-blue { background: #3b82f6; color: white; padding: 20px; border-radius: 12px; }
+    .bg-green { background: #15803d; color: white; padding: 20px; border-radius: 12px; }
+    .cal-today { background: #3b82f6; color: white; border-radius: 50%; width: 25px; height: 25px; display: inline-flex; align-items: center; justify-content: center; }
+</style>
+
+<h2>Hello, {{ student.name }}</h2>
+
+<div class="dash-grid">
+    <div class="card profile-card">
+        <img src="{{ url_for('static', filename='uploads/profiles/' + student.profile_photo) }}" alt="Profile Photo">
+        <div class="profile-details">
+            <p><strong>Name:</strong> {{ student.name }}</p>
+            <p><strong>Room No:</strong> {{ student.room_no }}</p>
+            <p><strong>Phone:</strong> {{ student.phone }}</p>
+            <p><strong>Course:</strong> {{ student.course }}</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="stat-label"><span>Gate Pass</span> <span style="color:#16a34a">{{ gp_approved }} Approved</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width: {{ gp_percent }}%; background: #16a34a;"></div></div>
+        
+        <div class="stat-label"><span>Complaints</span> <span style="color:#dc2626">{{ comp_pending }} Pending</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width: {{ comp_percent }}%; background: #dc2626;"></div></div>
+    </div>
+</div>
+
+<div class="info-grid">
+    <div class="bg-blue"><i class="bi bi-door-open"></i> <h3>Room {{ student.room_no }}</h3></div>
+    <div class="bg-green"><i class="bi bi-patch-check"></i> <h3>Mess Active</h3></div>
+</div>
+
+<div class="card">
+    <h3 style="margin-bottom: 15px;">Weekly Mess Menu</h3>
+    <div class="slider-container">
+        <button class="slider-btn btn-prev" onclick="moveSlider(-1)">❮</button>
+        <div class="menu-slider" id="messSlider">
+            <div class="menu-item"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c" alt="Mon"><h4>Monday</h4></div>
+            <div class="menu-item"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd" alt="Tue"><h4>Tuesday</h4></div>
+            <div class="menu-item"><img src="https://images.unsplash.com/photo-1473093226795-af9932fe5856" alt="Wed"><h4>Wednesday</h4></div>
+            <div class="menu-item"><img src="https://tse1.mm.bing.net/th/id/OIP.RLlih0BSpFqF42Kg3Y0kkwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Thu"><h4>Thursday</h4></div>
+            <div class="menu-item"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe" alt="Fri"><h4>Friday</h4></div>
+            <div class="menu-item"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1" alt="Sat"><h4>Saturday</h4></div>
+            <div class="menu-item"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38" alt="Sun"><h4>Sunday</h4></div>
+        </div>
+        <button class="slider-btn btn-next" onclick="moveSlider(1)">❯</button>
+    </div>
+</div>
+
+
+<script>
+    function moveSlider(direction) {
+        const slider = document.getElementById('messSlider');
+        const scrollAmount = 270; // item width + gap
+        slider.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+    }
+</script>
+{% endblock %}

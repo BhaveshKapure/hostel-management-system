@@ -1,0 +1,96 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<style>
+    /* --- Gate Pass Requests Grid --- */
+    .requests-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); /* Responsive grid */
+        gap: 25px;
+    }
+
+    /* --- Request Card Styles --- */
+    .request-card {
+        background: var(--bg-white);
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        overflow: hidden;
+    }
+    .request-header {
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .request-header h5 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin: 0;
+    }
+    
+    /* Status Badges */
+    .status-badge { padding: 5px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;}
+    .status-badge.Pending { background-color: #fff3cd; color: #856404; }
+    .status-badge.Approved { background-color: #d4edda; color: #155724; }
+    .status-badge.Rejected { background-color: #f8d7da; color: #721c24; }
+
+    .request-body {
+        padding: 20px;
+    }
+    .student-info {
+        font-weight: 600;
+        color: var(--primary-color);
+        margin-bottom: 10px;
+    }
+    .request-details p {
+        margin-bottom: 8px;
+        color: var(--secondary-color);
+    }
+    .request-label { font-weight: 500; color: var(--muted-color); }
+
+    .request-actions {
+        padding: 15px 20px;
+        background-color: #fafafa;
+        border-top: 1px solid var(--border-color);
+        display: flex;
+        gap: 10px;
+    }
+</style>
+
+<div class="page-header">
+    <h3 class="page-title">Gate Pass Requests</h3>
+</div>
+
+<div class="requests-grid">
+    {% for r in requests %}
+    <div class="request-card">
+        <div class="request-header">
+            <h5>{{ r.leave_type }}</h5>
+            <span class="status-badge {{ r.status }}">{{ r.status }}</span>
+        </div>
+        <div class="request-body">
+            <div class="student-info">{{ r.name }} <span class="text-muted" style="font-weight: normal;">(Room {{ r.room_no }})</span></div>
+            <div class="request-details">
+                <p><span class="request-label">Reason:</span> {{ r.reason }}</p>
+                <p><span class="request-label">Date:</span> {{ r.start_date }}</p>
+            </div>
+        </div>
+        {% if r.status == 'Pending' %}
+        <div class="request-actions">
+            <form method="POST" style="flex: 1;">
+                <input type="hidden" name="req_id" value="{{r.id}}">
+                <input type="hidden" name="action" value="Approved">
+                <button class="btn btn-success w-100">Approve</button>
+            </form>
+            <form method="POST" style="flex: 1;">
+                <input type="hidden" name="req_id" value="{{r.id}}">
+                <input type="hidden" name="action" value="Rejected">
+                <button class="btn btn-danger w-100">Reject</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

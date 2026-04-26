@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block content %}
+<h3>Gate Pass Request</h3>
+<div class="card p-4 mb-4">
+    <form method="POST">
+        <div class="mb-3"><label>Type</label><select name="type" class="form-control"><option>Night Out</option><option>Home Visit</option></select></div>
+        <div class="mb-3"><label>Date</label><input type="date" name="start_date" class="form-control"></div>
+        <div class="mb-3"><label>Reason</label><input type="text" name="reason" class="form-control"></div>
+        <button class="btn btn-dark">Submit</button>
+    </form>
+</div>
+<h4>History</h4>
+<ul class="list-group">
+    {% for r in history %}
+    <li class="list-group-item">
+        {{ r.leave_type }} on {{ r.start_date }} - <b>{{ r.status }}</b>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}

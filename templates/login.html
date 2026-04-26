@@ -1,0 +1,97 @@
+{% extends "layout.html" %}
+
+{% block public_content %}
+<style>
+    /* --- Login Specific Styles --- */
+    .login-card {
+        width: 100%;
+        max-width: 400px; /* Limit width for better aesthetics */
+        background: var(--bg-white);
+        border-radius: 16px; /* Slightly rounder for the login card */
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1); /* More prominent shadow */
+        overflow: hidden; /* For the header background */
+    }
+
+    .login-header {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 25px;
+        text-align: center;
+    }
+
+    .login-header h4 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+    
+    .login-body {
+        padding: 40px;
+    }
+
+    /* Custom Input Group */
+    .input-group {
+        display: flex;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        overflow: hidden;
+        transition: border-color var(--transition-speed);
+    }
+    
+    .input-group:focus-within {
+        border-color: var(--primary-color);
+    }
+
+    .input-group-text {
+        background-color: #f8f9fa;
+        color: var(--muted-color);
+        padding: 12px 15px;
+        display: flex;
+        align-items: center;
+        border-right: 1px solid var(--border-color);
+    }
+    
+    .input-group .form-control {
+        border: none; /* Remove individual input border */
+        border-radius: 0; /* Remove border-radius */
+    }
+    .input-group .form-control:focus {
+        box-shadow: none; /* Remove default focus shadow */
+    }
+
+</style>
+
+<div class="login-card">
+    <div class="login-header">
+        <h4>🏨 Hostel Portal</h4>
+        <p style="opacity: 0.8; font-size: 0.9rem;">Please sign in to continue</p>
+    </div>
+    <div class="login-body">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}" style="text-align: center;">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('login') }}" method="POST">
+            <div class="form-group mb-3">
+                <label class="form-label text-muted">Username</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                    <input type="text" name="username" class="form-control" placeholder="Enter your username" required>
+                </div>
+            </div>
+            <div class="form-group mb-4">
+                <label class="form-label text-muted">Password</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                    <input type="password" name="password" class="form-control" placeholder="Enter your password" required>
+                </div>
+            </div>
+            <button class="btn btn-primary w-100 py-2 fw-bold" style="font-size: 1.1rem;">Login</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
