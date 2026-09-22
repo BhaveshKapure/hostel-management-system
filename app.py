@@ -27,8 +27,8 @@ def allowed_file(filename):
 
 # MySQL Config
 app.config['MYSQL_HOST'] = 'localhost'
-app.config['MYSQL_USER'] = 'root'
-app.config['MYSQL_PASSWORD'] = '451972' # <--- UPDATE THIS
+app.config['MYSQL_USER'] = 'XXXXXX'   # <--- UPDATE THIS
+app.config['MYSQL_PASSWORD'] = 'XXXXXXX' # <--- UPDATE THIS
 app.config['MYSQL_DB'] = 'hostel_db'
 
 mysql = MySQL(app)
